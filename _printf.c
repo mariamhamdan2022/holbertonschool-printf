@@ -1,3 +1,4 @@
+
 #include "main.h"
 
 /**
@@ -78,9 +79,10 @@ int _printf(const char *format, ...)
 
 	for (i = 0; format[i] != '\0'; i++)
 	{
-		if (format[i] == '%' && format[i + 1] != '\0')
+		if (format[i] == '%')
 		{
-			count += print_format(format[++i], args);
+			if (format[i + 1] != '\0')
+				count += print_format(format[++i], args);
 		}
 		else
 		{
