@@ -1,0 +1,94 @@
+#include "main.h"
+
+/**
+ * print_char - prints a character
+ * @args: arguments list
+ *
+ * Return: 1
+ */
+static int print_char(va_list args)
+{
+	char c = va_arg(args, int);
+
+	write(1, &c, 1);
+	return (1);
+}
+
+/**
+ * print_string - prints a string
+ * @args: arguments list
+ *
+ * Return: number of characters printed
+ */
+static int print_string(va_list args)
+{
+	char *str;
+	int count = 0;
+
+	str = va_arg(args, char *);
+	if (str == NULL)
+		str = "(null)";
+
+	while (str[count] != '\0')
+		count++;
+
+	write(1, str, count);
+	return (count);
+}
+
+/**
+ * print_format - handles conversion specifiers
+ * @spec: conversion specifier
+ * @args: arguments list
+ *
+ * Return: number of characters printed
+ */
+static int print_format(char spec, va_list args)
+{
+	if (spec == 'c')
+		return (print_char(args));
+	if (spec == 's')
+		return (print_string(args));
+	if (spec == '%')
+	{
+		write(1, "%", 1);
+		return (1);
+	}
+
+	write(1, "%", 1);
+	write(1, &spec, 1);
+	return (2);
+}
+
+/**
+ * _printf - produces output according to a format
+ * @format: format string
+ *
+ * Return: number of characters printed
+ */
+int _printf(const char *format, ...)
+{
+	va_list args;
+	int i, count = 0;
+
+	if (format == NULL)
+		return (-1);
+
+	va_start(args, format);
+
+	for (i = 0; format[i] != '\0'; i++)
+	{
+		if (format[i] == '%' && format[i + 1] != '\0')
+		{
+			count += print_format(format[++i], args);
+		}
+		else
+		{
+			write(1, &format[i], 1);
+			count++;
+		}
+	}
+
+	va_end(args);
+	return (count);
+}
