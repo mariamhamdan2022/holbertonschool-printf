@@ -1,4 +1,3 @@
-
 #include "main.h"
 
 /**
@@ -38,6 +37,43 @@ static int print_string(va_list args)
 }
 
 /**
+ * print_number - prints an integer
+ * @args: arguments list
+ *
+ * Return: number of characters printed
+ */
+static int print_number(va_list args)
+{
+	int number = va_arg(args, int);
+	int count = 0, i = 0;
+	unsigned int n;
+	char digits[12];
+
+	if (number < 0)
+	{
+		write(1, "-", 1);
+		count++;
+		n = (unsigned int)(-(number + 1)) + 1;
+	}
+	else
+		n = (unsigned int)number;
+
+	do {
+		digits[i++] = (n % 10) + '0';
+		n /= 10;
+	} while (n > 0);
+
+	while (i > 0)
+	{
+		i--;
+		write(1, &digits[i], 1);
+		count++;
+	}
+
+	return (count);
+}
+
+/**
  * print_format - handles conversion specifiers
  * @spec: conversion specifier
  * @args: arguments list
@@ -50,6 +86,8 @@ static int print_format(char spec, va_list args)
 		return (print_char(args));
 	if (spec == 's')
 		return (print_string(args));
+	if (spec == 'd' || spec == 'i')
+		return (print_number(args));
 	if (spec == '%')
 	{
 		write(1, "%", 1);
