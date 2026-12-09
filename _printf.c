@@ -129,8 +129,12 @@ int _printf(const char *format, ...)
 	{
 		if (format[i] == '%')
 		{
-			if (format[i + 1] != '\0')
-				count += print_format(format[++i], args);
+			if (format[i + 1] == '\0')
+			{
+				va_end(args);
+				return (-1);
+			}
+			count += print_format(format[++i], args);
 		}
 		else
 		{
