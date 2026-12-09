@@ -90,6 +90,14 @@ static int print_format(char spec, va_list args)
 		return (print_number(args));
 	if (spec == 'b')
 		return (print_binary(args));
+	if (spec == 'u')
+		return (print_unsigned(args, 10, 0));
+	if (spec == 'o')
+		return (print_unsigned(args, 8, 0));
+	if (spec == 'x')
+		return (print_unsigned(args, 16, 0));
+	if (spec == 'X')
+		return (print_unsigned(args, 16, 1));
 	if (spec == '%')
 	{
 		write(1, "%", 1);
