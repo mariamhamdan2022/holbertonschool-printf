@@ -88,6 +88,8 @@ static int print_format(char spec, va_list args)
 		return (print_string(args));
 	if (spec == 'd' || spec == 'i')
 		return (print_number(args));
+	if (spec == 'b')
+		return (print_binary(args));
 	if (spec == '%')
 	{
 		write(1, "%", 1);
